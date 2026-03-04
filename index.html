@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Special Countdown</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #87CEFA;
+        }
+
+        h1 {
+            margin-top: 100px;
+            font-size: 45px;
+            color: white;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h2 {
+            font-size: 40px;
+            margin: 30px 0;
+            color: #000080;
+            animation: glow 2s infinite alternate;
+        }
+
+        h3 {
+            font-size: 24px;
+            color: white;
+            margin-top: 40px;
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ffffff; }
+            to { text-shadow: 0 0 25px #000080, 0 0 40px #ffffff; }
+        }
+
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 24px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1 id="countdown"></h1>
+<h2>Madammm... A_B... 💙</h2>
+<h3 id="since"></h3>
+
+<script>
+
+function getTimeDifference(start, end) {
+    let years = end.getFullYear() - start.getFullYear();
+    let months = end.getMonth() - start.getMonth();
+    let days = end.getDate() - start.getDate();
+    let hours = end.getHours() - start.getHours();
+    let minutes = end.getMinutes() - start.getMinutes();
+    let seconds = end.getSeconds() - start.getSeconds();
+
+    if (seconds < 0) { seconds += 60; minutes--; }
+    if (minutes < 0) { minutes += 60; hours--; }
+    if (hours < 0) { hours += 24; days--; }
+    if (days < 0) {
+        const prevMonth = new Date(end.getFullYear(), end.getMonth(), 0);
+        days += prevMonth.getDate();
+        months--;
+    }
+    if (months < 0) { months += 12; years--; }
+
+    return { years, months, days, hours, minutes, seconds };
+}
+
+function updateTime() {
+
+    const now = new Date();
+    const targetDate = new Date("March 11, 2026 00:00:00");
+    const startDate = new Date("March 11, 2000 00:00:00");
+
+    // FIRST LINE → Only Days Countdown
+    const diff = targetDate - now;
+    const daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+    document.getElementById("countdown").innerHTML =
+        daysLeft + " days tooo... Gooo... 🚀";
+
+    // LAST LINE → Full Detailed Time Since 11-Mar-2000
+    let sinceDiff = getTimeDifference(startDate, now);
+
+    document.getElementById("since").innerHTML =
+        sinceDiff.years + " Years, " +
+        sinceDiff.months + " Months, " +
+        sinceDiff.days + " Days, " +
+        sinceDiff.hours + " Hours, " +
+        sinceDiff.minutes + " Minutes, " +
+        sinceDiff.seconds + " Seconds";
+}
+
+setInterval(updateTime, 1000);
+updateTime();
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
